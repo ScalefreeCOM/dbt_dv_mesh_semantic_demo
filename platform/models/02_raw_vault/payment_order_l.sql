@@ -5,14 +5,14 @@
 
 {%- set yaml_metadata -%}
 source_models:
-    - name: stg__logistics__raw_shipments
-      link_hashkey: hk_shipment_order_nl
+    - name: stg__payment_gateway__raw_payments
+      link_hashkey: hk_payment_order_l
       foreign_hashkeys:
-          - hk_shipment_h
+          - hk_payment_h
           - hk_order_h
-link_hashkey: hk_shipment_order_nl
+link_hashkey: hk_payment_order_l
 foreign_hashkeys:
-    - hk_shipment_h
+    - hk_payment_h
     - hk_order_h
 {%- endset -%}
 

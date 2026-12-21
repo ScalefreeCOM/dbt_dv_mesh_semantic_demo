@@ -1,12 +1,12 @@
 version: 2
 
 models:
-  - name: payment_order_nl
+  - name: payment_order_l
     description: "Link connecting payments to orders"
     config:
       tags: ['link', 'raw_vault']
     columns:
-      - name: hk_payment_order_nl
+      - name: hk_payment_order_l
         description: "Link hash key"
         data_tests:
           - unique

@@ -1,12 +1,12 @@
 version: 2
 
 models:
-  - name: shipment_order_nl
+  - name: shipment_order_l
     description: "Link connecting shipments to orders"
     config:
       tags: ['link', 'raw_vault']
     columns:
-      - name: hk_shipment_order_nl
+      - name: hk_shipment_order_l
         description: "Link hash key"
         data_tests:
           - unique

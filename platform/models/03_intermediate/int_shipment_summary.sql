@@ -19,7 +19,7 @@ shipments as (
         s.shipment_status,
         sh.ldts                         as loaded_at
     from {{ ref('shipment_h') }} sh
-    join {{ ref('shipment_order_nl') }} l  on sh.hk_shipment_h = l.hk_shipment_h
+    join {{ ref('shipment_order_l') }} l  on sh.hk_shipment_h = l.hk_shipment_h
     join {{ ref('order_h') }} o            on l.hk_order_h     = o.hk_order_h
     join current_shipment_sat s            on sh.hk_shipment_h = s.hk_shipment_h
     where sh.hk_shipment_h not in ({{ unknown_key() }}, {{ error_key() }})

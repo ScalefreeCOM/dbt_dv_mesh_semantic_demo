@@ -1346,9 +1346,9 @@
           ]
         },
         {
-          "target_entity": "payment_order_nl",
+          "target_entity": "payment_order_l",
           "entity_type": "link",
-          "hashkey_name": "hk_payment_order_nl",
+          "hashkey_name": "hk_payment_order_l",
           "business_key_columns": [
             "payment_id",
             "order_id"
@@ -1604,9 +1604,9 @@
           ]
         },
         {
-          "target_entity": "shipment_order_nl",
+          "target_entity": "shipment_order_l",
           "entity_type": "link",
-          "hashkey_name": "hk_shipment_order_nl",
+          "hashkey_name": "hk_shipment_order_l",
           "business_key_columns": [
             "shipment_id",
             "order_id"
@@ -2785,11 +2785,11 @@
       ]
     },
     {
-      "link_name": "payment_order_nl",
+      "link_name": "payment_order_l",
       "link_type": "standard",
       "group": null,
       "hashkey": {
-        "hashkey_name": "hk_payment_order_nl",
+        "hashkey_name": "hk_payment_order_l",
         "business_keys": []
       },
       "hub_references": [
@@ -2914,11 +2914,11 @@
       ]
     },
     {
-      "link_name": "shipment_order_nl",
+      "link_name": "shipment_order_l",
       "link_type": "standard",
       "group": null,
       "hashkey": {
-        "hashkey_name": "hk_shipment_order_nl",
+        "hashkey_name": "hk_shipment_order_l",
         "business_keys": []
       },
       "hub_references": [
