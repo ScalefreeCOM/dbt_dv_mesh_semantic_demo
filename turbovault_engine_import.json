@@ -919,6 +919,19 @@
           "business_key_columns": [
             "attribution_id"
           ]
+        },
+        {
+          "target_entity": "attribution_customer_order_campaign_l",
+          "entity_type": "link",
+          "hashkey_name": "hk_attribution_customer_order_campaign_l",
+          "business_key_columns": [
+            "attribution_id",
+            "customer_id",
+            "order_id",
+            "campaign_id",
+            "first_touch_campaign_id",
+            "last_touch_campaign_id"
+          ]
         }
       ],
       "hashdiffs": [
@@ -1177,19 +1190,19 @@
           "business_key_columns": [
             "order_item_id"
           ]
-        }
-      ],
-      "hashdiffs": [
+        },
         {
-          "satellite_name": "order_item_order_product_nl_s",
-          "hashdiff_name": "hd_order_item_order_product_nl_s",
-          "columns": [
-            "quantity",
-            "unit_price_at_order",
-            "discount_pct"
+          "target_entity": "order_item_order_product_nl",
+          "entity_type": "link",
+          "hashkey_name": "hk_order_item_order_product_nl",
+          "business_key_columns": [
+            "order_item_id",
+            "order_id",
+            "product_id"
           ]
         }
       ],
+      "hashdiffs": [],
       "prejoins": [],
       "multi_active_config": null,
       "derived_columns": [],
@@ -1238,6 +1251,15 @@
           "hashkey_name": "hk_order_h",
           "business_key_columns": [
             "order_id"
+          ]
+        },
+        {
+          "target_entity": "order_customer_l",
+          "entity_type": "link",
+          "hashkey_name": "hk_order_customer_l",
+          "business_key_columns": [
+            "order_id",
+            "customer_id"
           ]
         }
       ],
@@ -1321,6 +1343,15 @@
           "hashkey_name": "hk_payment_h",
           "business_key_columns": [
             "payment_id"
+          ]
+        },
+        {
+          "target_entity": "payment_order_nl",
+          "entity_type": "link",
+          "hashkey_name": "hk_payment_order_nl",
+          "business_key_columns": [
+            "payment_id",
+            "order_id"
           ]
         }
       ],
@@ -1489,6 +1520,16 @@
           "business_key_columns": [
             "return_id"
           ]
+        },
+        {
+          "target_entity": "return_order_order_item_l",
+          "entity_type": "link",
+          "hashkey_name": "hk_return_order_order_item_l",
+          "business_key_columns": [
+            "return_id",
+            "order_id",
+            "order_item_id"
+          ]
         }
       ],
       "hashdiffs": [
@@ -1560,6 +1601,15 @@
           "hashkey_name": "hk_shipment_h",
           "business_key_columns": [
             "shipment_id"
+          ]
+        },
+        {
+          "target_entity": "shipment_order_nl",
+          "entity_type": "link",
+          "hashkey_name": "hk_shipment_order_nl",
+          "business_key_columns": [
+            "shipment_id",
+            "order_id"
           ]
         }
       ],
@@ -1633,6 +1683,24 @@
           "hashkey_name": "hk_event_h",
           "business_key_columns": [
             "event_id"
+          ]
+        },
+        {
+          "target_entity": "event_customer_l",
+          "entity_type": "link",
+          "hashkey_name": "hk_event_customer_l",
+          "business_key_columns": [
+            "event_id",
+            "customer_id"
+          ]
+        },
+        {
+          "target_entity": "event_product_l",
+          "entity_type": "link",
+          "hashkey_name": "hk_event_product_l",
+          "business_key_columns": [
+            "event_id",
+            "product_id"
           ]
         }
       ],
@@ -1991,42 +2059,6 @@
         },
         {
           "source_column": "utm_source",
-          "target_column_name": null,
-          "is_multi_active_key": false,
-          "include_in_delta_detection": true,
-          "target_column_transformation": null
-        }
-      ]
-    },
-    {
-      "satellite_name": "order_item_order_product_nl_s",
-      "satellite_type": "non-historized",
-      "group": null,
-      "parent_entity": "order_item_order_product_nl",
-      "parent_entity_type": "link",
-      "parent_hashkey": "hk_order_item_order_product_nl",
-      "parent_business_keys": [],
-      "source_table": "raw_order_items",
-      "source_system": "OMS",
-      "stage_name": "stg__oms__raw_order_items",
-      "hashdiff_name": "hd_order_item_order_product_nl_s",
-      "columns": [
-        {
-          "source_column": "quantity",
-          "target_column_name": null,
-          "is_multi_active_key": false,
-          "include_in_delta_detection": true,
-          "target_column_transformation": null
-        },
-        {
-          "source_column": "unit_price_at_order",
-          "target_column_name": null,
-          "is_multi_active_key": false,
-          "include_in_delta_detection": true,
-          "target_column_transformation": null
-        },
-        {
-          "source_column": "discount_pct",
           "target_column_name": null,
           "is_multi_active_key": false,
           "include_in_delta_detection": true,
@@ -2418,7 +2450,77 @@
       "business_key_columns": [],
       "payload_columns": [],
       "additional_columns": [],
-      "source_tables": []
+      "source_tables": [
+        {
+          "source_table": "raw_campaign_attributions",
+          "source_system": "Marketing",
+          "stage_name": "stg__marketing__raw_campaign_attributions",
+          "columns": [
+            {
+              "link_column_name": "attribution_id",
+              "link_column_type": "business_key",
+              "source_column_name": "attribution_id",
+              "target_foreign_hashkey": "hk_attribution_h"
+            },
+            {
+              "link_column_name": "customer_id",
+              "link_column_type": "business_key",
+              "source_column_name": "customer_id",
+              "target_foreign_hashkey": "hk_customer_h"
+            },
+            {
+              "link_column_name": "order_id",
+              "link_column_type": "business_key",
+              "source_column_name": "order_id",
+              "target_foreign_hashkey": "hk_order_h"
+            },
+            {
+              "link_column_name": "campaign_id",
+              "link_column_type": "business_key",
+              "source_column_name": "campaign_id",
+              "target_foreign_hashkey": "hk_campaign_attributed_h"
+            },
+            {
+              "link_column_name": "campaign_id",
+              "link_column_type": "business_key",
+              "source_column_name": "first_touch_campaign_id",
+              "target_foreign_hashkey": "hk_campaign_first_touch_h"
+            },
+            {
+              "link_column_name": "campaign_id",
+              "link_column_type": "business_key",
+              "source_column_name": "last_touch_campaign_id",
+              "target_foreign_hashkey": "hk_campaign_last_touch_h"
+            }
+          ],
+          "hashkey_mappings": [
+            {
+              "target_foreign_hashkey": "hk_attribution_h",
+              "source_stage_hashkey": "hk_attribution_h"
+            },
+            {
+              "target_foreign_hashkey": "hk_customer_h",
+              "source_stage_hashkey": "hk_customer_h"
+            },
+            {
+              "target_foreign_hashkey": "hk_order_h",
+              "source_stage_hashkey": "hk_order_h"
+            },
+            {
+              "target_foreign_hashkey": "hk_campaign_attributed_h",
+              "source_stage_hashkey": "hk_campaign_attributed_h"
+            },
+            {
+              "target_foreign_hashkey": "hk_campaign_first_touch_h",
+              "source_stage_hashkey": "hk_campaign_first_touch_h"
+            },
+            {
+              "target_foreign_hashkey": "hk_campaign_last_touch_h",
+              "source_stage_hashkey": "hk_campaign_last_touch_h"
+            }
+          ]
+        }
+      ]
     },
     {
       "link_name": "event_customer_l",
@@ -2445,7 +2547,37 @@
       "business_key_columns": [],
       "payload_columns": [],
       "additional_columns": [],
-      "source_tables": []
+      "source_tables": [
+        {
+          "source_table": "raw_web_events",
+          "source_system": "Web_Analytics",
+          "stage_name": "stg__web_analytics__raw_web_events",
+          "columns": [
+            {
+              "link_column_name": "event_id",
+              "link_column_type": "business_key",
+              "source_column_name": "event_id",
+              "target_foreign_hashkey": "hk_event_h"
+            },
+            {
+              "link_column_name": "customer_id",
+              "link_column_type": "business_key",
+              "source_column_name": "customer_id",
+              "target_foreign_hashkey": "hk_customer_h"
+            }
+          ],
+          "hashkey_mappings": [
+            {
+              "target_foreign_hashkey": "hk_event_h",
+              "source_stage_hashkey": "hk_event_h"
+            },
+            {
+              "target_foreign_hashkey": "hk_customer_h",
+              "source_stage_hashkey": "hk_customer_h"
+            }
+          ]
+        }
+      ]
     },
     {
       "link_name": "event_product_l",
@@ -2472,7 +2604,37 @@
       "business_key_columns": [],
       "payload_columns": [],
       "additional_columns": [],
-      "source_tables": []
+      "source_tables": [
+        {
+          "source_table": "raw_web_events",
+          "source_system": "Web_Analytics",
+          "stage_name": "stg__web_analytics__raw_web_events",
+          "columns": [
+            {
+              "link_column_name": "event_id",
+              "link_column_type": "business_key",
+              "source_column_name": "event_id",
+              "target_foreign_hashkey": "hk_event_h"
+            },
+            {
+              "link_column_name": "product_id",
+              "link_column_type": "business_key",
+              "source_column_name": "product_id",
+              "target_foreign_hashkey": "hk_product_h"
+            }
+          ],
+          "hashkey_mappings": [
+            {
+              "target_foreign_hashkey": "hk_event_h",
+              "source_stage_hashkey": "hk_event_h"
+            },
+            {
+              "target_foreign_hashkey": "hk_product_h",
+              "source_stage_hashkey": "hk_product_h"
+            }
+          ]
+        }
+      ]
     },
     {
       "link_name": "order_customer_l",
@@ -2499,11 +2661,41 @@
       "business_key_columns": [],
       "payload_columns": [],
       "additional_columns": [],
-      "source_tables": []
+      "source_tables": [
+        {
+          "source_table": "raw_orders",
+          "source_system": "OMS",
+          "stage_name": "stg__oms__raw_orders",
+          "columns": [
+            {
+              "link_column_name": "order_id",
+              "link_column_type": "business_key",
+              "source_column_name": "order_id",
+              "target_foreign_hashkey": "hk_order_h"
+            },
+            {
+              "link_column_name": "customer_id",
+              "link_column_type": "business_key",
+              "source_column_name": "customer_id",
+              "target_foreign_hashkey": "hk_customer_h"
+            }
+          ],
+          "hashkey_mappings": [
+            {
+              "target_foreign_hashkey": "hk_order_h",
+              "source_stage_hashkey": "hk_order_h"
+            },
+            {
+              "target_foreign_hashkey": "hk_customer_h",
+              "source_stage_hashkey": "hk_customer_h"
+            }
+          ]
+        }
+      ]
     },
     {
       "link_name": "order_item_order_product_nl",
-      "link_type": "non-historized",
+      "link_type": "non_historized",
       "group": null,
       "hashkey": {
         "hashkey_name": "hk_order_item_order_product_nl",
@@ -2529,13 +2721,72 @@
         "hk_product_h"
       ],
       "business_key_columns": [],
-      "payload_columns": [],
+      "payload_columns": [
+        "quantity",
+        "unit_price_at_order",
+        "discount_pct"
+      ],
       "additional_columns": [],
-      "source_tables": []
+      "source_tables": [
+        {
+          "source_table": "raw_order_items",
+          "source_system": "OMS",
+          "stage_name": "stg__oms__raw_order_items",
+          "columns": [
+            {
+              "link_column_name": "order_item_id",
+              "link_column_type": "business_key",
+              "source_column_name": "order_item_id",
+              "target_foreign_hashkey": "hk_order_item_h"
+            },
+            {
+              "link_column_name": "order_id",
+              "link_column_type": "business_key",
+              "source_column_name": "order_id",
+              "target_foreign_hashkey": "hk_order_h"
+            },
+            {
+              "link_column_name": "product_id",
+              "link_column_type": "business_key",
+              "source_column_name": "product_id",
+              "target_foreign_hashkey": "hk_product_h"
+            },
+            {
+              "link_column_name": "quantity",
+              "link_column_type": "payload",
+              "source_column_name": "quantity"
+            },
+            {
+              "link_column_name": "unit_price_at_order",
+              "link_column_type": "payload",
+              "source_column_name": "unit_price_at_order"
+            },
+            {
+              "link_column_name": "discount_pct",
+              "link_column_type": "payload",
+              "source_column_name": "discount_pct"
+            }
+          ],
+          "hashkey_mappings": [
+            {
+              "target_foreign_hashkey": "hk_order_item_h",
+              "source_stage_hashkey": "hk_order_item_h"
+            },
+            {
+              "target_foreign_hashkey": "hk_order_h",
+              "source_stage_hashkey": "hk_order_h"
+            },
+            {
+              "target_foreign_hashkey": "hk_product_h",
+              "source_stage_hashkey": "hk_product_h"
+            }
+          ]
+        }
+      ]
     },
     {
       "link_name": "payment_order_nl",
-      "link_type": "non-historized",
+      "link_type": "standard",
       "group": null,
       "hashkey": {
         "hashkey_name": "hk_payment_order_nl",
@@ -2558,7 +2809,37 @@
       "business_key_columns": [],
       "payload_columns": [],
       "additional_columns": [],
-      "source_tables": []
+      "source_tables": [
+        {
+          "source_table": "raw_payments",
+          "source_system": "Payment_Gateway",
+          "stage_name": "stg__payment_gateway__raw_payments",
+          "columns": [
+            {
+              "link_column_name": "payment_id",
+              "link_column_type": "business_key",
+              "source_column_name": "payment_id",
+              "target_foreign_hashkey": "hk_payment_h"
+            },
+            {
+              "link_column_name": "order_id",
+              "link_column_type": "business_key",
+              "source_column_name": "order_id",
+              "target_foreign_hashkey": "hk_order_h"
+            }
+          ],
+          "hashkey_mappings": [
+            {
+              "target_foreign_hashkey": "hk_payment_h",
+              "source_stage_hashkey": "hk_payment_h"
+            },
+            {
+              "target_foreign_hashkey": "hk_order_h",
+              "source_stage_hashkey": "hk_order_h"
+            }
+          ]
+        }
+      ]
     },
     {
       "link_name": "return_order_order_item_l",
@@ -2590,11 +2871,51 @@
       "business_key_columns": [],
       "payload_columns": [],
       "additional_columns": [],
-      "source_tables": []
+      "source_tables": [
+        {
+          "source_table": "raw_returns",
+          "source_system": "OMS",
+          "stage_name": "stg__oms__raw_returns",
+          "columns": [
+            {
+              "link_column_name": "return_id",
+              "link_column_type": "business_key",
+              "source_column_name": "return_id",
+              "target_foreign_hashkey": "hk_return_h"
+            },
+            {
+              "link_column_name": "order_id",
+              "link_column_type": "business_key",
+              "source_column_name": "order_id",
+              "target_foreign_hashkey": "hk_order_h"
+            },
+            {
+              "link_column_name": "order_item_id",
+              "link_column_type": "business_key",
+              "source_column_name": "order_item_id",
+              "target_foreign_hashkey": "hk_order_item_h"
+            }
+          ],
+          "hashkey_mappings": [
+            {
+              "target_foreign_hashkey": "hk_return_h",
+              "source_stage_hashkey": "hk_return_h"
+            },
+            {
+              "target_foreign_hashkey": "hk_order_h",
+              "source_stage_hashkey": "hk_order_h"
+            },
+            {
+              "target_foreign_hashkey": "hk_order_item_h",
+              "source_stage_hashkey": "hk_order_item_h"
+            }
+          ]
+        }
+      ]
     },
     {
       "link_name": "shipment_order_nl",
-      "link_type": "non-historized",
+      "link_type": "standard",
       "group": null,
       "hashkey": {
         "hashkey_name": "hk_shipment_order_nl",
@@ -2617,7 +2938,37 @@
       "business_key_columns": [],
       "payload_columns": [],
       "additional_columns": [],
-      "source_tables": []
+      "source_tables": [
+        {
+          "source_table": "raw_shipments",
+          "source_system": "Logistics",
+          "stage_name": "stg__logistics__raw_shipments",
+          "columns": [
+            {
+              "link_column_name": "shipment_id",
+              "link_column_type": "business_key",
+              "source_column_name": "shipment_id",
+              "target_foreign_hashkey": "hk_shipment_h"
+            },
+            {
+              "link_column_name": "order_id",
+              "link_column_type": "business_key",
+              "source_column_name": "order_id",
+              "target_foreign_hashkey": "hk_order_h"
+            }
+          ],
+          "hashkey_mappings": [
+            {
+              "target_foreign_hashkey": "hk_shipment_h",
+              "source_stage_hashkey": "hk_shipment_h"
+            },
+            {
+              "target_foreign_hashkey": "hk_order_h",
+              "source_stage_hashkey": "hk_order_h"
+            }
+          ]
+        }
+      ]
     }
   ],
   "snapshot_controls": [],

@@ -1,6 +1,6 @@
 {{ config(
     materialized='incremental',
-    tags=['non_historized_link', 'raw_vault']
+    tags=['link', 'raw_vault']
 ) }}
 
 {%- set yaml_metadata -%}

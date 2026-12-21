@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: payment_order_nl
-    description: "Non-historized link connecting payments to orders"
+    description: "Link connecting payments to orders"
     config:
-      tags: ['non_historized_link', 'raw_vault']
+      tags: ['link', 'raw_vault']
     columns:
       - name: hk_payment_order_nl
         description: "Link hash key"
