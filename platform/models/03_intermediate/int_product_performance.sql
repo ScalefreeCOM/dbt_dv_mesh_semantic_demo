@@ -6,17 +6,14 @@ with order_items as (
         oi.order_item_id,
         o.order_id,
         p.product_id,
-        s.quantity,
+        nl.quantity,
         round(
-            s.quantity
-            * s.unit_price_at_order
-            * (1 - coalesce(s.discount_pct, 0) / 100),
+            nl.quantity
+            * nl.unit_price_at_order
+            * (1 - coalesce(nl.discount_pct, 0) / 100),
             2
         )                               as line_revenue
     from {{ ref('order_item_order_product_nl') }} nl
-    join {{ ref('order_item_order_product_nl_s_v1') }} s
-        on nl.hk_order_item_order_product_nl = s.hk_order_item_order_product_nl
-        and s.is_current = true
     join {{ ref('order_item_h') }} oi  on nl.hk_order_item_h = oi.hk_order_item_h
     join {{ ref('order_h') }} o        on nl.hk_order_h      = o.hk_order_h
     join {{ ref('product_h') }} p      on nl.hk_product_h    = p.hk_product_h

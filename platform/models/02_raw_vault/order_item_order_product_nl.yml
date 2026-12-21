@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: order_item_order_product_nl
-    description: "Non-historized link connecting order items to orders and products"
+    description: "Non-historized link connecting order items to orders and products. Carries the order line facts as payload (insert-only)."
     config:
-      tags: ['non_historized_link', 'raw_vault']
+      tags: ['link', 'non_historized', 'raw_vault']
     columns:
       - name: hk_order_item_order_product_nl
         description: "Link hash key"
@@ -23,6 +23,14 @@ models:
         description: "Foreign key to product hub"
         data_tests:
           - not_null
+      - name: quantity
+        description: "Units ordered"
+        data_tests:
+          - not_null
+      - name: unit_price_at_order
+        description: "Unit price at the time of the order (EUR)"
+      - name: discount_pct
+        description: "Line discount in percent"
       - name: ldts
         description: "Load date timestamp"
       - name: rsrc

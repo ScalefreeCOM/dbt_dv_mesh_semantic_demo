@@ -15,12 +15,6 @@ hashed_columns:
         - order_item_id
         - order_id
         - product_id
-    hd_order_item_order_product_nl_s:
-        is_hashdiff: true
-        columns:
-            - quantity
-            - unit_price_at_order
-            - discount_pct
 {%- endset -%}
 
 {{ datavault4dbt.stage(yaml_metadata=yaml_metadata) }}
