@@ -9,7 +9,7 @@ hashed_columns:
         - shipment_id
     hk_order_h:
         - order_id
-    hk_shipment_order_nl:
+    hk_shipment_order_l:
         - shipment_id
         - order_id
     hd_shipment_logistics_n_s:

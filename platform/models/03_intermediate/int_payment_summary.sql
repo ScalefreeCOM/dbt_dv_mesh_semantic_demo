@@ -30,7 +30,7 @@ payments as (
         s.payment_status,
         p.ldts                          as loaded_at
     from {{ ref('payment_h') }} p
-    join {{ ref('payment_order_nl') }} l   on p.hk_payment_h  = l.hk_payment_h
+    join {{ ref('payment_order_l') }} l   on p.hk_payment_h  = l.hk_payment_h
     join {{ ref('order_h') }} o            on l.hk_order_h    = o.hk_order_h
     join current_payment_sat s             on p.hk_payment_h  = s.hk_payment_h
     where p.hk_payment_h not in ({{ unknown_key() }}, {{ error_key() }})

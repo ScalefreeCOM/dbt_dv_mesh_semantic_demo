@@ -9,7 +9,7 @@ hashed_columns:
         - payment_id
     hk_order_h:
         - order_id
-    hk_payment_order_nl:
+    hk_payment_order_l:
         - payment_id
         - order_id
     hd_payment_pgw_n_s:
